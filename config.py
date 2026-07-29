@@ -31,3 +31,17 @@ NORMALIZE_EMBEDDINGS = True
 COLLECTION_NAME = "knowledge_brain"
 CHROMA_DISTANCE = "cosine"
 CHROMA_ADD_BATCH_SIZE = 1000
+
+# Retrieval
+RETRIEVE_K = 20
+CONTEXT_K = 5
+# bge-small-en-v1.5 wants this prefix on queries only, not on stored passages.
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+
+# Generation
+# No temperature/top_p/top_k: claude-sonnet-5 rejects non-default sampling
+# parameters. max_tokens covers thinking + answer (adaptive thinking is on by
+# default on this model).
+GEN_MODEL = "claude-sonnet-5"
+GEN_MAX_TOKENS = 4096
+GEN_EFFORT = "medium"
