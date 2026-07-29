@@ -76,6 +76,13 @@ def get_failures(threshold: float) -> list[dict]:
     return [_to_record(row) for row in rows]
 
 
+def get_answers() -> list[dict]:
+    """Every logged answer, newest first."""
+    with closing(connect()) as connection:
+        rows = connection.execute("SELECT * FROM answers ORDER BY id DESC").fetchall()
+    return [_to_record(row) for row in rows]
+
+
 def _to_record(row: sqlite3.Row) -> dict:
     record = dict(row)
     for column in JSON_COLUMNS:
