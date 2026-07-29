@@ -72,7 +72,7 @@ def response_text(response) -> str:
 
 
 def parse_response(text: str) -> dict:
-    payload = _load_json(text)
+    payload = load_json_object(text)
     if payload is None:
         return _failed(text, "response was not valid JSON")
     if not isinstance(payload.get("answer"), str):
@@ -88,7 +88,8 @@ def _failed(text: str, reason: str) -> dict:
     return {"answer": text.strip(), "citations": [], "parse_error": reason}
 
 
-def _load_json(text: str) -> dict | None:
+def load_json_object(text: str) -> dict | None:
+    """Best-effort JSON object from model output: strip fences, else first {...}."""
     candidates = [FENCE_RE.sub("", text.strip())]
     match = JSON_OBJECT_RE.search(text)
     if match:

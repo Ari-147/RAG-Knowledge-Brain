@@ -1,0 +1,14 @@
+[
+  {
+    "question": "How deep should the candidate set be before reranking?",
+    "relevant_chunk_ids": ["73c3bd9629518cf6"]
+  },
+  {
+    "question": "Why do bi-encoders lose information compared to cross-encoders?",
+    "relevant_chunk_ids": ["48e7408793ddba86", "73c3bd9629518cf6"]
+  },
+  {
+    "question": "What is the capital of Argentina?",
+    "relevant_chunk_ids": []
+  }
+]

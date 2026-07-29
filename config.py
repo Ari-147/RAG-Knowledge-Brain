@@ -50,3 +50,14 @@ QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 GEN_MODEL = "claude-sonnet-5"
 GEN_MAX_TOKENS = 4096
 GEN_EFFORT = "medium"
+
+# Eval
+# claude-haiku-4-5 predates the effort parameter (it errors there) but does
+# accept temperature, so judging is pinned to 0 for repeatability.
+JUDGE_MODEL = "claude-haiku-4-5-20251001"
+JUDGE_MAX_TOKENS = 1024
+JUDGE_TEMPERATURE = 0.0
+TEST_SET_PATH = BASE_DIR / "eval" / "test_set.json"
+EVAL_DB_PATH = DATA_DIR / "eval_logs.db"
+# Judge scores below this mark an answer as a failure.
+FAILURE_THRESHOLD = 0.7
