@@ -3,22 +3,47 @@ import argparse
 from config import CONTEXT_K, RETRIEVE_K
 from generation.citation import format_source, map_citations, mismatches
 from generation.llm import generate_answer
+from retrieval.reranker import rank
 from retrieval.retriever import retrieve, top_by_score
 
 
 def answer_query(query: str, k: int = RETRIEVE_K, context_k: int = CONTEXT_K) -> dict:
     retrieved = retrieve(query, k)
-    context = top_by_score(retrieved, context_k)
+    ranked = rank(query, retrieved)
+    context = ranked[:context_k]
     if not context:
-        return {"query": query, "retrieved": [], "context": [], "result": None}
+        return {"query": query, "retrieved": [], "ranked": [], "context": [], "result": None}
     result = generate_answer(query, context)
     return {
         "query": query,
         "retrieved": retrieved,
+        "ranked": ranked,
         "context": context,
         "result": result,
         "citations": map_citations(result["citations"], context),
     }
+
+
+def print_ranking(report: dict) -> None:
+    retrieved = report["retrieved"]
+    retrieval_rank = {
+        chunk["chunk_id"]: position
+        for position, chunk in enumerate(top_by_score(retrieved, len(retrieved)), start=1)
+    }
+    sent = {chunk["chunk_id"] for chunk in report["context"]}
+
+    print(
+        f"\nRetrieval -> rerank ({len(retrieved)} retrieved, "
+        f"{len(report['context'])} sent to the model):"
+    )
+    print(f"  {'':<3}{'retr#':>5}{'retr_score':>12}{'rr#':>6}{'rerank_score':>14}  source")
+    for position, chunk in enumerate(report["ranked"], start=1):
+        marker = "*" if chunk["chunk_id"] in sent else " "
+        source = format_source(chunk)
+        print(
+            f"  {marker:<3}{retrieval_rank[chunk['chunk_id']]:>5}{chunk['score']:>12.3f}"
+            f"{position:>6}{chunk['rerank_score']:>14.6f}  {source} [{chunk['chunk_id']}]"
+        )
 
 
 def print_report(report: dict) -> None:
@@ -27,10 +52,7 @@ def print_report(report: dict) -> None:
         return
 
     result = report["result"]
-    print(f"\nRetrieved {len(report['retrieved'])} chunks, sent top {len(report['context'])}:")
-    for chunk in report["context"]:
-        source = format_source({"source_file": chunk["source_file"], "page": chunk["page"]})
-        print(f"  {chunk['chunk_id']}  {source}  score={chunk['score']:.3f}")
+    print_ranking(report)
 
     print("\nAnswer:")
     print(result["answer"])

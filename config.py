@@ -27,6 +27,10 @@ EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 EMBED_BATCH_SIZE = 32
 NORMALIZE_EMBEDDINGS = True
 
+# Reranking
+RERANK_MODEL = "BAAI/bge-reranker-base"
+RERANK_BATCH_SIZE = 32
+
 # Vector store
 COLLECTION_NAME = "knowledge_brain"
 CHROMA_DISTANCE = "cosine"
@@ -34,6 +38,7 @@ CHROMA_ADD_BATCH_SIZE = 1000
 
 # Retrieval
 RETRIEVE_K = 20
+# Chunks sent to the model, i.e. how many survive reranking.
 CONTEXT_K = 5
 # bge-small-en-v1.5 wants this prefix on queries only, not on stored passages.
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
