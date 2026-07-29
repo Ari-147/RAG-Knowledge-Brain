@@ -1,0 +1,8 @@
+streamlit
+chromadb
+sentence-transformers
+anthropic
+pypdf
+python-dotenv 
+torch 
+torchvision

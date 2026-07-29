@@ -1,0 +1,26 @@
+[
+  {
+    "question": "What database backend does Project Delta use?",
+    "relevant_chunk_ids": ["a0cf5580af47d220"]
+  },
+  {
+    "question": "What is the maximum hotel allowance for international travel under company policy?",
+    "relevant_chunk_ids": ["fae0528d68bc8d53"]
+  },
+  {
+    "question": "Who reported on the database migration during the leadership sync, and when is it expected to be resolved?",
+    "relevant_chunk_ids": ["08fbcb8b514e04fa"]
+  },
+  {
+    "question": "What drove the 14% revenue increase according to the leadership meeting?",
+    "relevant_chunk_ids": ["08fbcb8b514e04fa"]
+  },
+  {
+    "question": "What is our company's policy on office pet ownership?",
+    "relevant_chunk_ids": [""]
+  },
+  {
+    "question": "Who is the CEO of the competing software firm mentioned in the project specs?",
+    "relevant_chunk_ids": ["b4007f0c7660e5a2"]
+  }
+]
