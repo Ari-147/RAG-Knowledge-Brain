@@ -30,7 +30,7 @@ def get_client() -> Anthropic:
     if _client is None:
         load_dotenv()
         if not os.environ.get("ANTHROPIC_API_KEY"):
-            raise RuntimeError("ANTHROPIC_API_KEY is not set (see .env.example)")
+            raise RuntimeError("ANTHROPIC_API_KEY is not set (see .env)")
         _client = Anthropic()
     return _client
 

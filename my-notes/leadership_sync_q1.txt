@@ -1,0 +1,92 @@
+leadership_sync_q1.txt
+===========================================
+LEADERSHIP SYNC – Q1 STRATEGIC REVIEW
+Date: 2026-07-29
+Time: 09:00 AM – 10:15 AM ET
+Location: Boardroom A (hybrid – Zoom link)
+Attendees: Sarah Chen (CEO), David Okonkwo (VP Revenue), Priya Patel (CTO), Marcus Webb (VP Product), Elena Vasquez (VP Marketing), James Kim (Director of Engineering), Lisa Tran (Finance Lead)
+===========================================
+
+Sarah: Good morning everyone. Let's get started. We've got a packed agenda today – Q1 performance, the database migration status, product roadmap alignment, and the budget forecast for Q2. Priya, can you kick us off with the engineering health report?
+
+Priya: Absolutely, Sarah. Thanks. So from an engineering standpoint, we've shipped 87% of our committed Q1 features. The anomaly detection pipeline is now running at 1.2 million events per second, which actually exceeds our original SLO. However, I want to flag that we've seen increased latency in the TimescaleDB writes during peak hours – about a 12% p99 spike. James and I are looking at partitioning strategies to mitigate that.
+
+Sarah: That's concerning. Is that related to the database migration we discussed last month?
+
+Priya: Partially, yes. The migration itself is still on track, but we hit a snag with legacy foreign key constraints in the PostgreSQL schema. Specifically, the audit_logs table has some old composite keys that aren't compatible with our new partitioning model.
+
+David: Wait, sorry to interrupt – is that going to impact revenue reporting? Because we're pulling numbers from that same audit table for our enterprise tier usage dashboards.
+
+Priya: David, no, the read replicas are unaffected. The migration only affects the primary write path. Your dashboards are safe.
+
+Sarah: Good. David, you had the revenue numbers ready?
+
+David: Yes, Sarah. Revenue is up 14% compared to last quarter, driven heavily by enterprise tier adoption. We added 43 new enterprise accounts in Q1, which is 8 above our target. The average contract value is now $147,000, up from $128,000 in Q4. That said, churn in the mid-market segment ticked up slightly – 5.2% versus our 4.5% target. I think we need to revisit our renewal playbook.
+
+Sarah: Noted. Elena, marketing – are we seeing any correlation with the new campaign?
+
+Elena: Great question, Sarah. We launched the "Delta Pro" campaign in mid-February, and we've seen a 22% lift in inbound leads from the enterprise segment specifically. However, the mid-market churn David mentioned – I actually think some of that is seasonal. We had a similar dip in Q1 last year. But I do agree we need a retention campaign. I'm proposing a dedicated Q2 nurture sequence for at-risk mid-market accounts.
+
+Marcus: I want to jump in here. On the product side, we're aligned with that. We're rolling out a new self-service onboarding flow in early April that should reduce friction for mid-market customers. That might help retention without needing a separate marketing campaign.
+
+Elena: Marcus, I'd love to see the early beta data on that. Can we sync later this week?
+
+Marcus: Absolutely. Let's do Thursday at 2 PM.
+
+Sarah: Great. Circling back to the database migration – James, what's the resolution timeline on those legacy constraints? Because I need to report to the board next Wednesday.
+
+James: Sarah, we identified the root cause. The audit_logs table has a composite primary key that references two columns from a legacy table that we deprecated in 2024. We can't drop those columns without migrating historical data. We've written a migration script that backfills the new schema in batches. It should be resolved by this Friday, end of day. We'll run it during the maintenance window – 2 AM Saturday morning – to minimize impact.
+
+Priya: And I'll be on the bridge for that. James and I have tested the rollback procedure twice already. I'm confident we can execute without data loss.
+
+Sarah: Excellent. Friday it is. Please send a written confirmation to the leadership list once it's complete.
+
+Lisa: Sarah, before we move on – I need to flag a budget implication. The migration extended the engineering timeline by about 40 hours of overtime. That's roughly $12,000 in additional labor costs for Q1. Do we absorb that, or do we adjust the Q2 forecast?
+
+Sarah: Absorb it in Q1. We have contingency room in the engineering line item. Good catch, Lisa.
+
+David: And just to close the loop on the revenue side – with that migration resolved by Friday, I'm comfortable reaffirming our Q2 guidance of 18% growth. But I want to caveat that if the migration slips past Friday, we might have a reporting delay for early April usage data.
+
+Sarah: Understood. James, no pressure – but we need Friday.
+
+James: Crystal clear, Sarah. Friday is the drop-dead.
+
+Sarah: Moving on to product roadmap. Marcus, where are we with the self-healing playbooks feature?
+
+Marcus: Thanks, Sarah. Self-healing playbooks – that's DEL-005 in our spec – is currently in beta. We've run 47 test scenarios in staging with a 92% success rate on automatic remediation. The remaining 8% are edge cases involving multi-tenant conflict resolution. We're targeting general availability for April 15. We need to decide whether we're launching that as a premium add-on or bundling it into the enterprise tier.
+
+David: Bundle it. Enterprise customers are already paying a premium. Adding self-healing as an upsell would feel nickel-and-dimey. I'd rather use it as a competitive differentiator against Observability Cloud.
+
+Priya: I agree with David. And from a technical standpoint, the incremental cost per tenant is negligible – maybe $0.02 per 1,000 events. It's not a cost driver.
+
+Sarah: Alright, bundling it is. Marcus, update the pricing page accordingly. Elena, can you prep a launch announcement for April 1 – teaser campaign?
+
+Elena: Already drafting it. I'll share a draft with Marcus by Wednesday.
+
+Sarah: Perfect. One last topic – Lisa, the Q2 budget forecast.
+
+Lisa: Yes, Sarah. We're projecting $4.2 million in operating expenses for Q2, which is 6% above Q1. The main drivers are: increased cloud infrastructure costs – we're seeing about 15% growth in Kafka and TimescaleDB usage month-over-month – and the new headcount we approved for the ML engineering team. We're hiring three senior ML engineers, starting in May. Total headcount impact is roughly $210,000 per quarter.
+
+David: Are we seeing ROI on the existing ML team? Because that's a significant add.
+
+Priya: Actually, yes. Our ML team reduced false positive anomaly alerts by 34% since January. That's saving our SRE team roughly 15 hours of on-call time per week. I'd say the ROI is already positive.
+
+Sarah: Good. I approve the headcount. Lisa, finalize the forecast and send to the board by next Monday.
+
+Lisa: Will do.
+
+Sarah: Alright, anything else from anyone?
+
+James: One quick thing – the Kafka upgrade to version 3.7 that we scheduled for next week – I want to confirm no one has any objections. It's a minor version bump, but it does change the consumer group rebalance protocol. We've tested in staging for two weeks with no issues.
+
+Priya: I reviewed the release notes. I'm comfortable. Go ahead.
+
+Sarah: Approved. James, proceed.
+
+Elena: Sarah, just to reiterate – I'll have that marketing draft to Marcus by Wednesday, and we'll align on the messaging for the self-healing launch.
+
+Sarah: Perfect. Great meeting, everyone. Let's get this migration wrapped by Friday. I'll be available on Slack if anyone needs a last-minute sign-off. Meeting adjourned at 10:15 AM.
+
+===========================================
+END OF TRANSCRIPT
+===========================================
