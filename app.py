@@ -265,7 +265,7 @@ def _mean_text(values: list[float]) -> str:
     return f"{sum(values) / len(values):.2f}" if values else "n/a"
 
 
-st.title("Personal RAG Knowledge Brain")
+st.title("RAG Knowledge Brain")
 
 with st.sidebar:
     st.header("Settings")
