@@ -7,8 +7,10 @@ from retrieval.reranker import rank
 from retrieval.retriever import retrieve, top_by_score
 
 
-def answer_query(query: str, k: int = RETRIEVE_K, context_k: int = CONTEXT_K) -> dict:
-    retrieved = retrieve(query, k)
+def answer_query(
+    query: str, k: int = RETRIEVE_K, context_k: int = CONTEXT_K, suffix: str | None = None
+) -> dict:
+    retrieved = retrieve(query, k, suffix)
     ranked = rank(query, retrieved)
     context = ranked[:context_k]
     if not context:

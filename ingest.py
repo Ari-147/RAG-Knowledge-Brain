@@ -32,13 +32,13 @@ def ingest_file(path: Path, strategy: str) -> list[dict]:
     return chunks
 
 
-def store_chunks(chunks: list[dict]) -> int:
+def store_chunks(chunks: list[dict], suffix: str | None = None) -> int:
     if not chunks:
         return 0
-    return chroma_store.add_chunks(chunks, embed([c["text"] for c in chunks]))
+    return chroma_store.add_chunks(chunks, embed([c["text"] for c in chunks]), suffix)
 
 
-def ingest_path(target: Path, strategy: str) -> int:
+def ingest_path(target: Path, strategy: str, suffix: str | None = None) -> int:
     files = [target] if target.is_file() else find_files(target)
     if not files:
         print(f"No {'/'.join(SUPPORTED_EXTENSIONS)} files found in {target}")
@@ -50,7 +50,7 @@ def ingest_path(target: Path, strategy: str) -> int:
         if not chunks:
             print(f"{path.name}: no text extracted")
             continue
-        store_chunks(chunks)
+        store_chunks(chunks, suffix)
         strategies = sorted({c["chunk_strategy"] for c in chunks})
         print(f"{path.name}: {len(chunks)} chunks ({', '.join(strategies)})")
         total += len(chunks)

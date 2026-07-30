@@ -51,6 +51,7 @@ rag-brain/
 │   └── citation.py
 ├── eval/
 │   ├── test_set.json
+│   ├── strategy_comparison.json
 │   ├── judge.py
 │   ├── metrics.py
 │   └── db_logger.py
@@ -64,12 +65,18 @@ rag-brain/
 4. Eval harness: hand-labeled test set, precision@k/recall@k, faithfulness +
    relevance LLM-judge, SQLite logging
 5. Streamlit UI: chat, "why this answer?" panel, failure dashboard
+6. Chunking strategy comparison: ingest the same sources under each chunking
+   strategy into its own Chroma collection, run the eval harness against each,
+   and report the metrics side by side
 
 ## Data contracts (keep stable across phases)
 - Chunk record: {chunk_id, text, source_file, page, chunk_strategy, position}
 - Retrieval result: {chunk_id, score, rerank_score|None}
 - Answer record: {query, answer, cited_chunk_ids[], retrieved_chunks[],
   faithfulness_score, relevance_score, is_failure, timestamp}
+- eval/strategy_comparison.json: {strategy: {precision_at_k, recall_at_k,
+  avg_faithfulness, avg_relevance}} — one entry per chunking strategy, means
+  over the test set. Null means no question produced that metric.
 
 ## Env vars (.env)
 - ANTHROPIC_API_KEY

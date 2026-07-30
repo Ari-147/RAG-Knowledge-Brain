@@ -61,3 +61,12 @@ TEST_SET_PATH = BASE_DIR / "eval" / "test_set.json"
 EVAL_DB_PATH = DATA_DIR / "eval_logs.db"
 # Judge scores below this mark an answer as a failure.
 FAILURE_THRESHOLD = 0.7
+
+# Strategy comparison
+COMPARE_STRATEGIES = ("fixed", "semantic")
+STRATEGY_COMPARISON_PATH = BASE_DIR / "eval" / "strategy_comparison.json"
+# Test set labels name chunk ids, and a chunk id is strategy-specific, so a
+# retrieved chunk counts as relevant when its text overlaps a labelled chunk's
+# text by this share of the shorter one's word shingles.
+LABEL_SHINGLE_SIZE = 8
+LABEL_MATCH_THRESHOLD = 0.5
